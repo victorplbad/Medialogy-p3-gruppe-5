@@ -3,67 +3,212 @@ using UnityEngine;
 
 public class CollectRessourses : MonoBehaviour
 {
-    public int iron = 0;
-    public int plast = 0;
-    public int electronic = 0;
+    public int Cardboard = 0;
+    public int FoodContainer = 0;
+    public int Glass = 0;
+    public int HazardousWaste = 0;
+    public int Metal = 0;
+    public int MiscellaneousTrash = 0;
+    public int OrganicsWaste = 0;
+    public int Paper = 0;
+    public int Plastic = 0;
+    public int Textile = 0;
+   
     
-    [SerializeField] private TMP_Text ironText;
-    [SerializeField] private TMP_Text plastText;
-    [SerializeField] private TMP_Text electronicText;
+    [SerializeField] private TMP_Text CardboardText;
+    [SerializeField] private TMP_Text FoodContainerText;
+    [SerializeField] private TMP_Text GlassText;
+    [SerializeField] private TMP_Text HazardousWasteText;
+    [SerializeField] private TMP_Text MetalText;
+    [SerializeField] private TMP_Text MiscellaneousTrashText;
+    [SerializeField] private TMP_Text OrganicsWasteText;
+    [SerializeField] private TMP_Text PaperText;
+    [SerializeField] private TMP_Text PlasticText;
+    [SerializeField] private TMP_Text TextileText;
 
-    public void ironRes()
+    public void CardboardRes()
     {
-        
-        iron++;
-        Debug.Log(iron); //////////////
-        ironText.text = iron.ToString();
+
+        Cardboard++;
+        Debug.Log(Cardboard); //////////////
+        CardboardText.text = Cardboard.ToString();
     }
 
 
-    public void plastRes()
+    public void FoodContainerRes()
     {
-     
-        plast++;
-        Debug.Log(plast); //////////////
-        plastText.text = plast.ToString();
+
+        FoodContainer++;
+        Debug.Log(FoodContainer); //////////////
+        FoodContainerText.text = FoodContainer.ToString();
 
     }
 
-    public void electronicRes()
+    public void GlassRes()
     {
-        
-        electronic++;
-        Debug.Log(electronic); //////////////
-        electronicText.text = electronic.ToString();
+
+        Glass++;
+        Debug.Log(Glass); //////////////
+        GlassText.text = Glass.ToString();
+
+    }
+    public void HazardousWasteRes()
+    {
+
+        HazardousWaste++;
+        Debug.Log(HazardousWaste); //////////////
+        HazardousWasteText.text = HazardousWaste.ToString();
+
+    }
+
+    public void MetalRes()
+    {
+
+        Metal++;
+        Debug.Log(Metal); //////////////
+        MetalText.text = Metal.ToString();
+
+    }
+
+    public void MiscellaneousTrashRes()
+    {
+
+        MiscellaneousTrash++;
+        Debug.Log(MiscellaneousTrash); //////////////
+        MiscellaneousTrashText.text = MiscellaneousTrash.ToString();
+
+    }
+
+    public void OrganicsWasteRes()
+    {
+
+        OrganicsWaste++;
+        Debug.Log(OrganicsWaste); //////////////
+        OrganicsWasteText.text = OrganicsWaste.ToString();
+
+    }
+
+    public void PaperRes()
+    {
+
+        Paper++;
+        Debug.Log(Paper); //////////////
+        PaperText.text = Paper.ToString();
+
+    }
+
+    public void PlasticRes()
+    {
+
+        Plastic++;
+        Debug.Log(Plastic); //////////////
+        PlasticText.text = Plastic.ToString();
+
+    }
+
+    public void TextileRes()
+    {
+
+        Textile++;
+        Debug.Log(Textile); //////////////
+        TextileText.text = Textile.ToString();
 
     }
 
 
 
-    public void minusironRes()
+
+
+    /// <summary>
+    /// // minus below
+    /// </summary>
+
+    public void minusCardboardRes()
     {
 
-        iron--;
-        Debug.Log(iron); //////////////
-        ironText.text = iron.ToString();
+        Cardboard--;
+        Debug.Log(Cardboard); //////////////
+        CardboardText.text = Cardboard.ToString();
     }
 
 
-    public void minusplastRes()
+    public void minusFoodContainerRes()
     {
 
-        plast--;
-        Debug.Log(plast); //////////////
-        plastText.text = plast.ToString();
+        FoodContainer--;
+        Debug.Log(FoodContainer); //////////////
+        FoodContainerText.text = FoodContainer.ToString();
 
     }
 
-    public void minuselectronicRes()
+    public void minusGlassRes()
     {
 
-        electronic--;
-        Debug.Log(electronic); //////////////
-        electronicText.text = electronic.ToString();
+        Glass--;
+        Debug.Log(Glass); //////////////
+        GlassText.text = Glass.ToString();
+
+    }
+    public void minusHazardousWasteRes()
+    {
+
+        HazardousWaste--;
+        Debug.Log(HazardousWaste); //////////////
+        HazardousWasteText.text = HazardousWaste.ToString();
+
+    }
+
+    public void minusMetalRes()
+    {
+
+        Metal--;
+        Debug.Log(Metal); //////////////
+        MetalText.text = Metal.ToString();
+
+    }
+
+    public void minusMiscellaneousTrashRes()
+    {
+
+        MiscellaneousTrash--;
+        Debug.Log(MiscellaneousTrash); //////////////
+        MiscellaneousTrashText.text = MiscellaneousTrash.ToString();
+
+    }
+
+    public void minusOrganicsWasteRes()
+    {
+
+        OrganicsWaste--;
+        Debug.Log(OrganicsWaste); //////////////
+        OrganicsWasteText.text = OrganicsWaste.ToString();
+
+    }
+
+    public void minusPaperRes()
+    {
+
+        Paper--;
+        Debug.Log(Paper); //////////////
+        PaperText.text = Paper.ToString();
+
+    }
+
+    public void minusPlasticRes()
+    {
+
+        Plastic--;
+        Debug.Log(Plastic); //////////////
+        PlasticText.text = Plastic.ToString();
+
+    }
+
+    public void minusTextileRes()
+    {
+
+        Textile--;
+        Debug.Log(Textile); //////////////
+        TextileText.text = Textile.ToString();
 
     }
 

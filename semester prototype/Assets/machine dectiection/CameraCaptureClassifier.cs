@@ -293,17 +293,45 @@ public class CameraCaptureClassifier : MonoBehaviour
         /////////////////////////////////////////////////////////////////
                 
 
-        if (label == "bike")
+        if (label == "Cardboard")
         {
-            collectRessourses.ironRes();
+            collectRessourses.CardboardRes();
         }
-        else if (label == "bottle")
+        else if (label == "Glass")
         {
-            collectRessourses.plastRes();
+            collectRessourses.GlassRes();
         }
-        else if (label == "phone")
+        else if (label == "Hazardous waste")
         {
-            collectRessourses.electronicRes();
+            collectRessourses.HazardousWasteRes();
+        }
+        else if (label == "Metal")
+        {
+            collectRessourses.MetalRes();
+        }
+        else if (label == "Miscellaneous Trash")
+        {
+            collectRessourses.MiscellaneousTrashRes();
+        }
+        else if (label == "Organics waste")
+        {
+            collectRessourses.OrganicsWasteRes();
+        }
+        else if (label == "Paper")
+        {
+            collectRessourses.PaperRes();
+        }
+        else if (label == "Plastic")
+        {
+            collectRessourses.PlasticRes();
+        }
+        else if (label == "food container")
+        {
+            collectRessourses.FoodContainerRes();
+        }
+        else if (label == "textile")
+        {
+            collectRessourses.TextileRes();
         }
 
         /////////////////////////////////////////////////////////////////
