@@ -36,6 +36,7 @@ public class CameraCaptureClassifier : MonoBehaviour
     [Header("UI")]
     [SerializeField] private RawImage livePreview;
     [SerializeField] private RawImage frozenPreview;
+    [SerializeField] private RawImage SortingIMG;
     [SerializeField] private Button captureButton;
     [SerializeField] private Button analyzeButton;
     [SerializeField] private Button retakeButton;
@@ -45,6 +46,18 @@ public class CameraCaptureClassifier : MonoBehaviour
 
     [Header("Timing")]
     [SerializeField, Min(0f)] private float freezeSeconds = 1f;
+
+    [Header("Sorting Category Images")]
+    [SerializeField] private Texture2D Farligt;
+    [SerializeField] private Texture2D Glas;
+    [SerializeField] private Texture2D Kartoner;
+    [SerializeField] private Texture2D MadAffald;
+    [SerializeField] private Texture2D Metal;
+    [SerializeField] private Texture2D Pap;
+    [SerializeField] private Texture2D Papir;
+    [SerializeField] private Texture2D Plast;
+    [SerializeField] private Texture2D RestAffald;
+    [SerializeField] private Texture2D Tekstil;
 
     private WebCamTexture webcam;
     private Texture2D capturedTexture;
@@ -157,6 +170,8 @@ public class CameraCaptureClassifier : MonoBehaviour
             return;
         }
 
+        captureButton.gameObject.SetActive(false);
+
         if (capturedTexture != null) Destroy(capturedTexture);
 
         capturedTexture = new Texture2D(webcam.width, webcam.height, TextureFormat.RGBA32, false);
@@ -174,7 +189,7 @@ public class CameraCaptureClassifier : MonoBehaviour
         if (analyzeButton != null) analyzeButton.interactable = false;
         if (retakeButton != null) retakeButton.interactable = true;
 
-        predictionText?.SetText("Analyzing soon…");
+        predictionText?.SetText("Analyzing soonï¿½");
         confidenceText?.SetText("");
         StartCoroutine(FreezeThenAnalyze());
     }
@@ -296,42 +311,52 @@ public class CameraCaptureClassifier : MonoBehaviour
         if (label == "Cardboard")
         {
             collectRessourses.CardboardRes();
+            SortingIMG.texture = Pap;
         }
         else if (label == "Glass")
         {
             collectRessourses.GlassRes();
+            SortingIMG.texture = Glas;
         }
         else if (label == "Hazardous waste")
         {
             collectRessourses.HazardousWasteRes();
+            SortingIMG.texture = Farligt;
         }
         else if (label == "Metal")
         {
             collectRessourses.MetalRes();
+            SortingIMG.texture = Metal;
         }
         else if (label == "Miscellaneous Trash")
         {
             collectRessourses.MiscellaneousTrashRes();
+            SortingIMG.texture = RestAffald;
         }
         else if (label == "Organics waste")
         {
             collectRessourses.OrganicsWasteRes();
+            SortingIMG.texture = MadAffald;
         }
         else if (label == "Paper")
         {
             collectRessourses.PaperRes();
+            SortingIMG.texture = Papir;
         }
         else if (label == "Plastic")
         {
             collectRessourses.PlasticRes();
+            SortingIMG.texture = Plast;
         }
         else if (label == "food container")
         {
             collectRessourses.FoodContainerRes();
+            SortingIMG.texture = Kartoner; //not exact match
         }
         else if (label == "textile")
         {
             collectRessourses.TextileRes();
+            SortingIMG.texture = Tekstil;
         }
 
         /////////////////////////////////////////////////////////////////
@@ -403,6 +428,8 @@ public class CameraCaptureClassifier : MonoBehaviour
 
         if (frozenPreview != null) frozenPreview.gameObject.SetActive(false);
         if (livePreview != null) livePreview.gameObject.SetActive(true);
+
+        captureButton.gameObject.SetActive(true);
 
         if (captureButton != null) captureButton.interactable = true;
         if (analyzeButton != null) analyzeButton.interactable = false;
